@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이미지 갤러리 - 인생에 도움되는 사이트</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>👻 인생에 도움되는 사이트 👻</h1>
+        <p>:)</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">홈</a></li>
+            <li><a href="images.html">~ 지혜 ~</a></li>
+            <li><a href="gallery2.html">웃음</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="container">
+            <h2>지혜</h2>
+
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="1.jpg" alt="이미지 1">
+                    <div class="image-item-caption">이미지 1</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="2.jpg" alt="이미지 2">
+                    <div class="image-item-caption">이미지 2</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="3.jpg" alt="이미지 3">
+                    <div class="image-item-caption">이미지 3</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="4.jpg" alt="이미지 4">
+                    <div class="image-item-caption">이미지 4</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="5.jpg" alt="이미지 5">
+                    <div class="image-item-caption">이미지 5</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="6.jpg" alt="이미지 6">
+                    <div class="image-item-caption">이미지 6</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="7.jpg" alt="이미지 7">
+                    <div class="image-item-caption">이미지 7</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="8.jpg" alt="이미지 8">
+                    <div class="image-item-caption">이미지 8</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="9.jpg" alt="이미지 9">
+                    <div class="image-item-caption">이미지 9</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="10.jpg" alt="이미지 10">
+                    <div class="image-item-caption">이미지 10</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="11.jpg" alt="이미지 11">
+                    <div class="image-item-caption">이미지 11</div>
+                </div>
+
+                <div class="image-item">
+                    <img src="12.jpg" alt="이미지 12">
+                    <div class="image-item-caption">이미지 12</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; padding: 1.5rem; background-color: #2a2a2a; border-radius: 8px; border-left: 4px solid #60a5fa; border: 1px solid #333;">
+                <p style="color: #b0b0b0;">위 이미지들은 로컬 디렉토리의 1.jpg, 2.jpg, ... 12.jpg 입니다. 클릭하면 확대됩니다.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- 라이트박스 모달 -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close">&times;</span>
+            <img id="lightbox-img" src="" alt="">
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026.3. Dowon Kim</p>
+    </footer>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.lightbox-close');
+        const imageItems = document.querySelectorAll('.image-item img');
+
+        // 이미지 클릭 시 라이트박스 열기
+        imageItems.forEach(img => {
+            img.addEventListener('click', function(e) {
+                lightboxImg.src = this.src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        // 라이트박스 닫기
+        closeBtn.addEventListener('click', function() {
+            lightbox.classList.remove('active');
+        });
+
+        // 배경 클릭 시 닫기
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        // ESC 키 누르면 닫기
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                lightbox.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
